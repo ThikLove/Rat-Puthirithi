@@ -1,0 +1,324 @@
+<div class="min-h-screen bg-gradient-to-b from-pink-50 via-rose-50 to-violet-50 text-neutral-900 selection:bg-pink-200/60">
+  <app-nav></app-nav>
+
+  <main class="max-w-7xl mx-auto px-4 md:px-6 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
+      <!-- LEFT: Order Summary (cute glass/gradient card) -->
+      <aside class="lg:col-span-1">
+        <div
+          class="relative overflow-hidden rounded-[2rem] p-6 md:p-7 shadow-xl shadow-pink-200/60 ring-1 ring-pink-200/70
+                 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+          <!-- Pastel floating shapes -->
+          <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gradient-to-br from-pink-300/30 via-rose-300/30 to-violet-300/30 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-gradient-to-tr from-fuchsia-300/25 via-pink-300/25 to-sky-300/25 blur-3xl"></div>
+
+          <h2 class="relative z-10 text-2xl font-extrabold tracking-tight text-pink-700">
+            Your Order <span aria-hidden="true">🧁</span>
+          </h2>
+          <p class="relative z-10 mt-1 text-sm text-pink-600/80">Review items before payment</p>
+
+          <!-- Items -->
+          <div class="relative z-10 mt-5 space-y-4">
+            <ng-container *ngFor="let item of cartItems">
+              <div
+                class="group flex items-center gap-4 pb-4 border-b border-pink-100/70">
+                <div
+                  class="w-16 h-16 rounded-2xl overflow-hidden ring-1 ring-pink-200 bg-pink-100/50 flex-shrink-0">
+                  <img [src]="item.image || '/assets/placeholder.jpg'"
+                       [alt]="item.name || 'Cart item'"
+                       class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-sm font-semibold truncate text-neutral-800">{{ item.name }}</h3>
+                  <p class="text-xs text-neutral-500">Qty {{ item.quantity }}</p>
+                </div>
+                <span class="text-sm font-bold whitespace-nowrap text-neutral-900">{{ (item.price * item.quantity) | currency }}</span>
+              </div>
+            </ng-container>
+          </div>
+
+          <!-- Promo -->
+          <div class="relative z-10 mt-6">
+            <label for="promo" class="sr-only">Promo code</label>
+            <div class="flex gap-2">
+              <input id="promo" type="text" placeholder="Cupcake10"
+                     class="flex-1 rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-2.5
+                            focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400
+                            placeholder:text-pink-300 text-neutral-800 transition">
+              <button type="button"
+                      class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-500 text-white
+                             hover:brightness-110 active:scale-[.98] transition font-semibold shadow-md shadow-pink-300/40">
+                Apply <span aria-hidden="true">✨</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Totals -->
+          <div class="relative z-10 mt-6 space-y-2 text-sm">
+            <!-- extra rows could go here if you compute tax/shipping -->
+            <div class="pt-3 border-t border-pink-100/80 text-base">
+              <div class="flex items-center justify-between text-xl font-extrabold text-neutral-900">
+                <span>Total</span>
+                <span>{{ cartService.getCartTotal() | currency }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security + badges -->
+          <div class="relative z-10 mt-6 grid grid-cols-3 text-center gap-4 text-xs text-neutral-600">
+            <div class="space-y-1">
+              <div class="mx-auto w-9 h-6 grid place-items-center rounded-2xl bg-emerald-500/90 text-white font-bold shadow-sm">🔒</div>
+              <span>Secure</span>
+            </div>
+            <div class="space-y-1">
+              <div class="mx-auto w-9 h-6 grid place-items-center rounded-2xl bg-sky-500/90 text-white font-bold shadow-sm">⚡</div>
+              <span>Fast</span>
+            </div>
+            <div class="space-y-1">
+              <div class="mx-auto w-9 h-6 grid place-items-center rounded-2xl bg-fuchsia-500/90 text-white font-bold shadow-sm">🌸</div>
+              <span>Trusted</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Forms (floating labels + accordions) -->
+      <section class="lg:col-span-2 space-y-8">
+        <!-- Contact -->
+        <form class="rounded-[2rem] bg-white/90 backdrop-blur shadow-lg shadow-pink-200/40 ring-1 ring-pink-200/70 p-6 md:p-8">
+          <h2 class="text-2xl font-bold text-pink-700">Contact information <span aria-hidden="true">🎀</span></h2>
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Floating label input pattern -->
+            <div class="relative">
+              <input id="firstName" type="text" placeholder=" " required
+                     class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                            focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400 text-neutral-800"/>
+              <label for="firstName"
+                     class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                            peer-focus:-top-2 peer-focus:text-xs peer-focus:text-pink-700
+                            peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                First name *
+              </label>
+            </div>
+
+            <div class="relative">
+              <input id="lastName" type="text" placeholder=" " required
+                     class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                            focus:outline-none focus:ring-4 focus:ring-rose-200 focus:border-rose-400 text-neutral-800"/>
+              <label for="lastName"
+                     class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                            peer-focus:-top-2 peer-focus:text-xs peer-focus:text-rose-700
+                            peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                Last name *
+              </label>
+            </div>
+
+            <div class="relative md:col-span-2">
+              <input id="email" type="email" placeholder=" " required
+                     class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                            focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400 text-neutral-800"/>
+              <label for="email"
+                     class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                            peer-focus:-top-2 peer-focus:text-xs peer-focus:text-pink-700
+                            peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                Email address *
+              </label>
+            </div>
+
+            <div class="relative md:col-span-2">
+              <input id="phone" type="tel" placeholder=" "
+                     class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                            focus:outline-none focus:ring-4 focus:ring-rose-200 focus:border-rose-400 text-neutral-800"/>
+              <label for="phone"
+                     class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                            peer-focus:-top-2 peer-focus:text-xs peer-focus:text-rose-700
+                            peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                Phone number
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <!-- Shipping address -->
+        <section class="rounded-[2rem] bg-white/90 backdrop-blur shadow-lg shadow-pink-200/40 ring-1 ring-pink-200/70 p-6 md:p-8">
+          <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold text-pink-700">Shipping address <span aria-hidden="true">📦</span></h2>
+            <label class="inline-flex items-center gap-2 text-sm">
+              <input type="checkbox" class="size-4 rounded-md border-pink-300 text-fuchsia-600 focus:ring-pink-200">
+              <span class="text-neutral-700">Same as billing</span>
+            </label>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 gap-5">
+            <div class="relative">
+              <input id="street" type="text" placeholder=" " required
+                     class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                            focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400 text-neutral-800"/>
+              <label for="street" class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                                        peer-focus:-top-2 peer-focus:text-xs peer-focus:text-pink-700
+                                        peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                Street address *
+              </label>
+            </div>
+
+            <div class="relative">
+              <input id="apt" type="text" placeholder=" "
+                     class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                            focus:outline-none focus:ring-4 focus:ring-rose-200 focus:border-rose-400 text-neutral-800"/>
+              <label for="apt" class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                                      peer-focus:-top-2 peer-focus:text-xs peer-focus:text-rose-700
+                                      peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                Apartment, suite, etc.
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="relative">
+                <input id="city" type="text" placeholder=" " required
+                       class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                              focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400 text-neutral-800"/>
+                <label for="city" class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                                          peer-focus:-top-2 peer-focus:text-xs peer-focus:text-pink-700
+                                          peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                  City *
+                </label>
+              </div>
+
+              <div class="relative">
+                <select id="state"
+                        class="peer w-full appearance-none rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                               focus:outline-none focus:ring-4 focus:ring-rose-200 focus:border-rose-400 text-neutral-800">
+                  <option value="">Select State</option>
+                  <option>New York</option>
+                  <option>California</option>
+                  <option>Texas</option>
+                </select>
+                <label for="state" class="absolute left-3 -top-2 px-1 bg-white text-xs text-rose-700">State *</label>
+                <svg class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-pink-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.94l3.71-3.71a.75.75 0 111.06 1.06l-4.24 4.24a.75.75 0 01-1.06 0L5.21 8.29a.75.75 0 01.02-1.08z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+
+              <div class="relative">
+                <input id="zip" type="text" inputmode="numeric" placeholder=" " required
+                       class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                              focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400 text-neutral-800"/>
+                <label for="zip" class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                                        peer-focus:-top-2 peer-focus:text-xs peer-focus:text-pink-700
+                                        peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                  ZIP code *
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Payment method (accordion) -->
+        <section class="rounded-[2rem] bg-white/90 backdrop-blur shadow-lg shadow-pink-200/40 ring-1 ring-pink-200/70">
+          <details open class="group">
+            <summary class="cursor-pointer list-none p-6 md:p-8 flex items-center justify-between">
+              <h2 class="text-2xl font-bold text-pink-700">Payment method <span aria-hidden="true">💳</span></h2>
+              <svg class="w-5 h-5 text-pink-500 transition group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </summary>
+
+            <div class="px-6 md:px-8 pb-8">
+              <!-- Options -->
+              <div class="space-y-3 mb-6">
+                <label class="flex items-center gap-3 rounded-2xl border-2 border-rose-400 bg-rose-50/80 px-4 py-4 cursor-pointer">
+                  <input type="radio" name="payment" value="card" checked class="accent-rose-500">
+                  <span class="font-semibold text-neutral-800">Credit / Debit card</span>
+                  <span class="ml-2 flex gap-1" aria-hidden="true">
+                    <span class="w-8 h-5 grid place-items-center rounded bg-blue-600 text-white text-[10px] font-bold">V</span>
+                    <span class="w-8 h-5 grid place-items-center rounded bg-red-600 text-white text-[10px] font-bold">M</span>
+                    <span class="w-8 h-5 grid place-items-center rounded bg-blue-800 text-white text-[10px] font-bold">A</span>
+                  </span>
+                </label>
+
+                <label class="flex items-center gap-3 rounded-2xl border-2 border-pink-200 px-4 py-4 hover:border-pink-300 cursor-pointer transition">
+                  <input type="radio" name="payment" value="paypal" class="accent-rose-500">
+                  <span class="font-semibold text-neutral-800">PayPal</span>
+                  <span class="ml-2 px-2 py-0.5 rounded-full bg-sky-500 text-white text-xs">Fast</span>
+                </label>
+
+                <label class="flex items-center gap-3 rounded-2xl border-2 border-pink-200 px-4 py-4 hover:border-pink-300 cursor-pointer transition">
+                  <input type="radio" name="payment" value="apple" class="accent-rose-500">
+                  <span class="font-semibold text-neutral-800">Apple Pay</span>
+                </label>
+              </div>
+
+              <!-- Card fields -->
+              <div class="grid grid-cols-1 gap-4">
+                <div class="relative">
+                  <input id="cardNumber" type="text" inputmode="numeric" placeholder=" " required
+                         class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                                focus:outline-none focus:ring-4 focus:ring-rose-200 focus:border-rose-400 text-neutral-800"/>
+                  <label for="cardNumber" class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                                                 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-rose-700
+                                                 peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                    Card number *
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="relative">
+                    <input id="expiry" type="text" placeholder="MM/YY" required
+                           class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                                  focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400 text-neutral-800"/>
+                    <label for="expiry" class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                                              peer-focus:-top-2 peer-focus:text-xs peer-focus:text-pink-700
+                                              peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                      Expiry date *
+                    </label>
+                  </div>
+                  <div class="relative">
+                    <input id="cvv" type="password" placeholder=" " required
+                           class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                                  focus:outline-none focus:ring-4 focus:ring-rose-200 focus:border-rose-400 text-neutral-800"/>
+                    <label for="cvv" class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                                            peer-focus:-top-2 peer-focus:text-xs peer-focus:text-rose-700
+                                            peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                      CVV *
+                    </label>
+                  </div>
+                </div>
+
+                <div class="relative">
+                  <input id="cardName" type="text" placeholder=" " required
+                         class="peer w-full rounded-2xl border border-pink-200/80 bg-white/80 px-4 py-3
+                                focus:outline-none focus:ring-4 focus:ring-pink-200 focus:border-pink-400 text-neutral-800"/>
+                  <label for="cardName" class="pointer-events-none absolute left-3 top-2.5 px-1 bg-white text-pink-600/80 text-sm transition-all
+                                               peer-focus:-top-2 peer-focus:text-xs peer-focus:text-pink-700
+                                               peer-not-placeholder-shown:-top-2 peer-not-placeholder-shown:text-xs">
+                    Cardholder name *
+                  </label>
+                </div>
+              </div>
+
+              <!-- CTA -->
+              <div class="mt-6">
+                <button type="button"
+                        class="w-full rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-violet-500 text-white py-4 font-semibold text-lg
+                               hover:brightness-110 active:scale-[.99] transition
+                               shadow-xl shadow-pink-300/40 relative overflow-hidden">
+                  <span class="relative z-10">Complete order</span>
+                  <!-- subtle shimmer -->
+                  <span class="pointer-events-none absolute inset-0 -translate-x-full bg-white/20 [mask-image:linear-gradient(90deg,transparent,black,transparent)] animate-[shimmer_2s_infinite]"></span>
+                </button>
+                <p class="mt-3 text-center text-xs text-neutral-500">Secure 256-bit SSL encryption</p>
+              </div>
+            </div>
+          </details>
+        </section>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Optional shimmer keyframes (add once in your global CSS) -->
+<style>
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+</style>

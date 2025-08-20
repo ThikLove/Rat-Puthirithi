@@ -1,0 +1,67 @@
+<!-- 🔹 Cute Navbar -->
+<header class="bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-600 shadow-lg">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+    
+    <!-- Left: Logo -->
+    <div class="flex items-center gap-3">
+      <!-- Add your logo -->
+      <img src="black.png" alt="Thik Logo" class="w-20 h-20 rounded-full shadow-md ring-2 ring-white/80" />
+      <a routerLink="/" class="text-white font-extrabold text-2xl tracking-widest drop-shadow-lg">
+        Thik
+      </a>
+    </div>
+
+    <!-- Center: Links (Desktop) -->
+    <nav class="hidden md:flex space-x-10 text-2xl font-medium">
+      <a routerLink="/" class="text-white hover:text-yellow-300 hover:scale-105 transition">Home</a>
+      <a routerLink="/product-page" class="text-white hover:text-yellow-300 hover:scale-105 transition">Products</a>
+      <a routerLink="/explore" class="text-white hover:text-yellow-300 hover:scale-105 transition">About</a>
+      <a routerLink="/contact" class="text-white hover:text-yellow-300 hover:scale-105 transition">Contact</a>
+    </nav>
+
+    <!-- Right: Icons -->
+    <div class="hidden md:flex items-center space-x-6">
+      <!-- Search -->
+      <a href="#" class="hover:scale-125 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z" />
+        </svg>
+      </a>
+      <!-- User -->
+      <a href="#" class="hover:scale-125 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M5.121 17.804A13.937 13.937 0 0112 15c2.485 0 4.77.64 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </a>
+      <!-- Cart -->
+      <div class="relative">
+        <a routerLink="/cart" class="hover:scale-125 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5m1.6 8l-1.2 6h13.2l-1.2-6m-10 0V7h6v6" />
+          </svg>
+          <span class="absolute -top-2 -right-2 bg-yellow-300 text-black font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center animate-bounce">
+            {{ cartService.getCartItem().length }}
+          </span>
+        </a>
+      </div>
+      <!-- Wishlist -->
+      <a href="#" class="hover:scale-125 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 10-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Hamburger Mobile -->
+    <button class="md:hidden focus:outline-none" (click)="toggleMenu()">
+      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2"
+        viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+</header>
